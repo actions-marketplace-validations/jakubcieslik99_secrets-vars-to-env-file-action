@@ -1,24 +1,22 @@
-import { defineConfig, globalIgnores } from 'eslint/config';
-import { includeIgnoreFile } from '@eslint/compat';
 import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import eslintPluginPrettier from 'eslint-plugin-prettier/recommended';
+import { includeIgnoreFile } from '@eslint/compat';
 import stylistic from '@stylistic/eslint-plugin';
 
 const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
 export default defineConfig([
-  { files: ['**/*.{js,mjs,cjs,ts}'] },
   { files: ['**/*.{js,mjs,cjs,ts}'], languageOptions: { globals: globals.node } },
-  { files: ['**/*.{js,mjs,cjs,ts}'], plugins: { js }, extends: ['js/recommended'] },
+  js.configs.recommended,
   tseslint.configs.recommended,
   eslintPluginPrettier,
-  globalIgnores(['**/dist/']),
   includeIgnoreFile(gitignorePath),
-  { plugins: { '@stylistic': stylistic } },
   {
+    plugins: { '@stylistic': stylistic },
     rules: {
       'no-unused-vars': 'off',
       'no-console': ['error', { allow: ['log', 'info', 'warn', 'error'] }],
@@ -35,4 +33,5 @@ export default defineConfig([
       '@typescript-eslint/no-explicit-any': 'off',
     },
   },
+  { ignores: ['dist/'] },
 ]);
